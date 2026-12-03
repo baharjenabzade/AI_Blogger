@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets — never commit
+.env
+*.token.json
+client_secret*.json
+credentials*.json
+
+# Runtime data (per-company databases, vector stores, caches)
+data/
+output/
+
+# Office temp files
+~$*.docx

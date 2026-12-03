@@ -1,0 +1,38 @@
+# Company profile — fill in, then run: aiblogger check __SLUG__
+slug: __SLUG__
+name: __NAME__
+industry_pack: __PACK__
+website: ""
+location: { city: "", region: "", country: "" }
+local_seo_terms: []
+audience: ""
+tone: "Clear, trustworthy, practical."
+language: en
+goals: []
+services: []
+cta:
+  text: "Contact __NAME__ to learn more."
+  url: ""
+compliance:
+  must_cite_key_facts: true
+  flag_uncertain_claims: true
+  official_sources_win_conflicts: true
+  forbidden_claims: []
+  never_output_personal_data: true
+writing:
+  min_body_words: 1500
+  min_faq: 3
+  min_tables: 1
+  min_charts: 1
+  images: { min: 2, max: 4 }
+scoring_weights:
+  recency: 0.20
+  authority: 0.15
+  impact: 0.20
+  audience_demand: 0.15
+  market_demand: 0.15
+  content_gap: 0.15
+integrations:
+  search_console: { enabled: false, property: "" }
+  google_ads: { enabled: false, customer_id: "", geo: [] }
+  google_trends: { enabled: true, geo: "" }

@@ -1,0 +1,9 @@
+# Sources checked first, in priority order. kind: rss | sitemap | page
+# authority: official | trusted | other
+priority_sources: []
+#  - name: Example news
+#    url: https://example.com/news
+#    kind: page
+#    authority: official
+broad_search_queries: []
+knowledge_documents: []

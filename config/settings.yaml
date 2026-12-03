@@ -1,0 +1,37 @@
+# Global settings shared by all companies.
+# A company can override `llm` in its own profile.yaml.
+
+llm:
+  # Each pipeline role maps to a LiteLLM model string. Swap these to upgrade
+  # (e.g. "anthropic/claude-opus-5-5") without touching code.
+  # Free defaults — check current model names and free-tier limits before use.
+  # (Dec 2026: gemini-2.5-* return 404 for new keys; list models with the Gemini API.)
+  roles:
+    writer: "gemini/gemini-3.5-flash"         # long-form blog writing
+    reasoner: "gemini/gemini-3.5-flash"       # topic scoring, fact-checking
+    fast: "gemini/gemini-3.5-flash-lite"      # extraction, summaries, classification
+  # Tried in order if the role's model keeps failing (rate limit, outage, "high demand").
+  # Models whose provider has no API key in .env are skipped automatically.
+  fallbacks:
+    - "gemini/gemini-flash-latest"
+    - "gemini/gemini-3.5-flash-lite"
+    - "gemini/gemini-flash-lite-latest"
+    - "groq/llama-3.3-70b-versatile"
+    - "ollama/qwen2.5:14b"
+  temperature: 0.4
+  max_retries: 3          # per model, with back-off, before moving to the next fallback
+  timeout_seconds: 120
+
+embeddings:
+  model: "BAAI/bge-small-en-v1.5"   # local, free, runs on CPU
+
+search:
+  # Tried in order; first provider with a key (or no key needed) wins.
+  providers: ["ddgs", "tavily", "serpapi"]
+  max_results: 10
+
+paths:
+  companies_dir: "companies"
+  packs_dir: "packs"
+  data_dir: "data"       # per-company databases, vectors, caches (gitignored)
+  output_dir: "output"   # generated .docx files (gitignored)

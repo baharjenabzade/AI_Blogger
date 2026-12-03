@@ -1,0 +1,77 @@
+# Sources the research step checks FIRST, in priority order.
+# kind: how to read it — rss | sitemap | page (page-change detection + LLM extraction)
+# authority: official | trusted | other  (official wins on conflicts)
+# NOTE: some URLs contain a year (Ontario, Nova Scotia) and will need updating.
+# feed_url: optional feed to read instead of `url` (kind rss/sitemap).
+# Known issues (2026-12): New Brunswick returns 403 to scripts; PEI builds its list with
+# JavaScript. Both are reported as failed in the research brief, not silently skipped.
+
+priority_sources:
+  - name: IRCC notices
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/news/notices.html
+    kind: page
+    authority: official
+  - name: IRCC news
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/news.html
+    kind: rss
+    # Canada News Centre Atom feed for IRCC (the HTML page loads its list with JavaScript)
+    feed_url: https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom
+    authority: official
+  - name: BC PNP news
+    url: https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/news
+    kind: page
+    authority: official
+  - name: CIC News
+    url: https://www.cicnews.com/
+    kind: page
+    authority: trusted
+  - name: Alberta AAIP updates
+    url: https://www.alberta.ca/aaip-updates
+    kind: page
+    authority: official
+  - name: Immigrate Manitoba news
+    url: https://immigratemanitoba.com/news/
+    kind: page
+    authority: official
+  - name: Ontario OINP updates
+    url: https://www.ontario.ca/page/2025-ontario-immigrant-nominee-program-updates
+    kind: page
+    authority: official
+  - name: New Brunswick notices
+    url: https://www2.gnb.ca/content/gnb/en/corporate/promo/immigration/notice.html
+    kind: page
+    authority: official
+  - name: Nova Scotia immigration update
+    url: https://liveinnovascotia.com/resources/nova-scotia-immigration-update-2025
+    kind: page
+    authority: official
+  - name: Saskatchewan SINP
+    url: https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program
+    kind: page
+    authority: official
+  - name: PEI EOI draws
+    url: https://www.princeedwardisland.ca/en/information/office-of-immigration/expression-of-interest-draws
+    kind: page
+    authority: official
+  - name: Quebec permanent immigration
+    url: https://www.quebec.ca/en/immigration/permanent/rules-procedures
+    kind: page
+    authority: official
+
+# Seed queries for the broader web search step.
+broad_search_queries:
+  - "Canada immigration new rules"
+  - "Express Entry draw"
+  - "Canada PNP update"
+  - "Canada work permit changes"
+  - "Canada study permit cap"
+
+# Documents loaded into this company's knowledge base (RAG).
+# Local files go in companies/<slug>/knowledge/. URLs are downloaded on ingest.
+knowledge_documents:
+  - name: IRPR
+    url: https://laws-lois.justice.gc.ca/eng/regulations/sor-2002-227/
+    parser: justice_laws     # section-aware parser for Canadian legislation
+  - name: IRPA
+    url: https://laws.justice.gc.ca/eng/acts/i-2.5/
+    parser: justice_laws

@@ -1,0 +1,23 @@
+# Industry pack: prompts + rules shared by every company in this industry.
+name: immigration
+extends: generic          # inherit generic prompts; override only what differs
+description: Canadian immigration law firms and consultants.
+
+# Extra guidance injected into every writing prompt.
+writing_rules:
+  - Cite IRPA/IRPR by section number when stating a legal requirement.
+  - Prefer IRCC and provincial government sources over news sites.
+  - Always state the date a rule takes effect, if known.
+  - Never promise outcomes; recommend a consultation for individual cases.
+
+high_intent_modifiers:
+  - eligibility
+  - requirements
+  - new rules
+  - processing times
+  - "2026 updates"
+  - how to apply
+  - fees
+
+# Prompt overrides (file names under prompts/). Missing ones fall back to generic.
+prompts: {}

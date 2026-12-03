@@ -1,0 +1,76 @@
+# Company profile — everything company-specific lives here, not in code.
+# Create a new company with:  aiblogger init-company <slug>
+
+slug: ansari-immigration
+name: Ansari Immigration
+industry_pack: immigration       # folder under packs/
+website: ""                      # e.g. https://example.com — used for internal links + GSC
+location:
+  city: Vancouver
+  region: British Columbia
+  country: Canada
+local_seo_terms: ["Vancouver", "BC", "British Columbia", "Canada"]
+
+audience: >
+  People planning to immigrate to Canada (especially BC) and their families,
+  employers hiring foreign workers, and international students.
+tone: "Clear, trustworthy, practical. Plain English. No hype, no guarantees."
+language: en
+
+goals:
+  - Publish accurate, timely posts on Canadian immigration updates.
+  - Rank for high-intent keywords (eligibility, requirements, new rules, processing times).
+  - Turn readers into consultation bookings.
+
+services:
+  - Express Entry
+  - BC PNP
+  - Study permits
+  - Work permits
+  - Family sponsorship
+
+cta:
+  text: "Book a consultation with Ansari Immigration to review your options."
+  url: ""                        # booking page URL
+
+compliance:
+  must_cite_key_facts: true
+  flag_uncertain_claims: true
+  official_sources_win_conflicts: true
+  forbidden_claims:
+    - "Guaranteed approval"
+    - "Legal advice without a consultation"
+  never_output_personal_data: true
+
+writing:
+  min_body_words: 1500
+  min_faq: 3
+  min_tables: 1
+  min_charts: 1
+  images: { min: 2, max: 4 }
+
+# Topic scoring weights (must sum to 1.0)
+scoring_weights:
+  recency: 0.20
+  authority: 0.15
+  impact: 0.20
+  audience_demand: 0.15
+  market_demand: 0.15
+  content_gap: 0.15
+
+integrations:
+  search_console:
+    enabled: false
+    property: ""                 # e.g. "sc-domain:example.com"
+  google_ads:
+    enabled: false
+    customer_id: ""
+    geo: ["Canada", "British Columbia"]
+  google_trends:
+    enabled: true
+    geo: "CA"                    # "CA-BC" for British Columbia
+
+# Optional: override global LLM roles for this company only.
+# llm:
+#   roles:
+#     writer: "anthropic/claude-opus-5-5"

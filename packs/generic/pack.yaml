@@ -1,0 +1,23 @@
+# Base pack used by every company. Other packs extend it.
+name: generic
+extends: null
+description: Industry-neutral defaults.
+
+writing_rules:
+  - Start with a strong hook, then a 2-3 sentence summary, then an early CTA.
+  - Use clear H2/H3 headings.
+  - End with an FAQ section with real answers.
+  - Cite sources for key facts. If unsure, say so instead of guessing.
+
+high_intent_modifiers: [how to, cost, best, requirements, guide]
+
+prompts:
+  research_brief: research_brief.md
+  shortlist: shortlist.md
+  topic_brief: topic_brief.md
+  outline: outline.md
+  section: section.md
+  expand: expand.md
+  faq: faq.md
+  seo: seo.md
+  fact_check: fact_check.md
